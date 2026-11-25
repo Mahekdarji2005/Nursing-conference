@@ -200,6 +200,60 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Microsoft CMT Acknowledgment Section */}
+        <section
+          className="theme-card"
+          style={{
+            background: '#FFFFFF',
+            border: '2px solid var(--teal-900)',
+            borderRadius: '24px',
+            padding: '2.5rem',
+            marginBottom: '3.5rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+            <span className="badge-tag dark">
+              Conference Management Toolkit
+            </span>
+            <span className="badge-tag orange">
+              Peer-Review Platform
+            </span>
+          </div>
+
+          <h2
+            style={{
+              fontSize: '1.8rem',
+              color: 'var(--teal-900)',
+              marginBottom: '1.2rem',
+              fontFamily: 'var(--font-serif)',
+            }}
+          >
+            Microsoft CMT Acknowledgment
+          </h2>
+
+          <p
+            style={{
+              fontSize: '0.98rem',
+              color: 'var(--text-body)',
+              lineHeight: '1.75',
+              marginBottom: '1rem',
+            }}
+          >
+            The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided free of charge by Microsoft, which bore all expenses, including costs for Azure cloud services, software development, and support.
+          </p>
+
+          <p
+            style={{
+              fontSize: '0.98rem',
+              color: 'var(--text-body)',
+              lineHeight: '1.75',
+              margin: 0,
+            }}
+          >
+            We gratefully acknowledge Microsoft&apos;s support and contribution to the successful management of the conference&apos;s peer-review process.
+          </p>
+        </section>
+
         {/* Navigation CTAs */}
         <div style={{ textAlign: 'center', marginTop: '1rem' }}>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>

@@ -148,6 +148,9 @@ export default function Footer() {
                 Nipun Kulshrestha
               </a>
             </p>
+            <p style={{ marginTop: '0.45rem', color: 'rgba(255, 255, 255, 0.65)', fontSize: '0.78rem' }}>
+              Peer-review management for this conference is supported by Microsoft CMT.
+            </p>
           </div>
           <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
             <span>NAAC A++ Grade</span>

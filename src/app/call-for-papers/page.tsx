@@ -236,6 +236,46 @@ export default function CallForPapersPage() {
           </div>
         </section>
 
+        {/* Microsoft CMT Acknowledgment Section */}
+        <section
+          className="theme-card"
+          style={{
+            background: '#FFFFFF',
+            border: '2px solid var(--teal-900)',
+            borderRadius: '24px',
+            padding: '2.5rem',
+            marginBottom: '3.5rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
+            <span className="badge-tag dark">
+              Peer-Review Management Platform
+            </span>
+          </div>
+
+          <h2
+            style={{
+              fontSize: '1.6rem',
+              color: 'var(--teal-900)',
+              marginBottom: '1rem',
+              fontFamily: 'var(--font-serif)',
+            }}
+          >
+            Microsoft CMT Acknowledgment
+          </h2>
+
+          <p
+            style={{
+              fontSize: '0.96rem',
+              color: 'var(--text-body)',
+              lineHeight: '1.7',
+              margin: 0,
+            }}
+          >
+            The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support.
+          </p>
+        </section>
+
         {/* Contact Scientific Queries */}
         <div style={{ textAlign: 'center' }}>
           <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
