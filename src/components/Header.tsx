@@ -17,6 +17,7 @@ export default function Header() {
   const navLinks: NavItem[] = [
     { label: 'About', href: '/about' },
     { label: 'Committee', href: '/committee' },
+    { label: 'Reviewer', href: '/reviewer' },
     { label: 'Speakers', href: '/speakers' },
     { label: 'Tracks', href: '/tracks' },
     { label: 'Call for Papers', href: '/call-for-papers' },
