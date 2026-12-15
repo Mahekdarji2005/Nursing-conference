@@ -4,14 +4,14 @@ import PageFrame from '@/components/PageFrame';
 
 export default function CallForPapersPage() {
   const timeline = [
-    { date: '15 October 2026', title: 'Call for Abstracts & Full Papers Opens', badge: 'Active' },
-    { date: '15 November 2026', title: 'Abstract Submission Deadline', badge: 'Submission' },
-    { date: '30 November 2026', title: 'Notification of Abstract Acceptance', badge: 'Review' },
-    { date: '10 December 2026', title: 'Early-Bird / Author Registration Deadline', badge: 'Registration' },
-    { date: '20 December 2026', title: 'Full Paper Submission Deadline', badge: 'Manuscript' },
-    { date: '15 January 2027', title: 'Notification of Full Paper Review Decision', badge: 'Decision' },
-    { date: '25 January 2027', title: 'Final Camera-Ready Paper & Author Registration', badge: 'Final Deadline' },
-    { date: '18–19 February 2027', title: 'Pre-Conference Workshops & Main Conference Dates', badge: 'Conference' },
+    { date: '31 October 2026', title: 'Call for Full Papers Opens', badge: 'Active' },
+    { date: '30 December 2026', title: 'Full Paper Submission Deadline', badge: 'Submission' },
+    { date: '15 January 2027', title: 'Notification of Full Paper Acceptance', badge: 'Review' },
+    { date: '20 January 2027', title: 'Early-Bird / Author Registration Deadline', badge: 'Registration' },
+    { date: '25 January 2027', title: 'Revised Full Paper Submission Deadline', badge: 'Manuscript' },
+    { date: '30 January 2027', title: 'Notification of Full Paper Review Decision', badge: 'Decision' },
+    { date: '30 January 2027', title: 'Final Author Registration Deadline', badge: 'Final Deadline' },
+    { date: '15 February 2027', title: 'Final Revised / Camera-Ready Paper Submission', badge: 'Camera-Ready' },
   ];
 
   const guidelines = [
@@ -79,10 +79,12 @@ export default function CallForPapersPage() {
 
           <div style={{ display: 'flex', gap: '0.8rem' }}>
             <a
-              href="mailto:criticonn@paruluniversity.ac.in?subject=PU%20Criticonn%202027%20Abstract%20Submission"
+              href="https://cmt3.research.microsoft.com/User/Login?ReturnUrl=%2FCRITICONN2027%2FSubmission%2FManage"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-pill-orange"
             >
-              Email Abstract Draft &rarr;
+              Submit via Microsoft CMT &rarr;
             </a>
           </div>
         </section>
