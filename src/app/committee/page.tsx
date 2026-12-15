@@ -200,7 +200,12 @@ export default function CommitteePage() {
             <div style={{ flex: 1, minWidth: '200px' }}>
               <h4 style={{ color: 'white' }}>Contact Us</h4>
               <p>Medical Auditorium,<br />Parul University, Vadodara, Gujarat</p>
-              <p style={{ marginTop: '1rem' }}>Email: contact@punova2027.com</p>
+              <p style={{ marginTop: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'rgba(255,255,255,0.9)' }}>
+                📞 Mobile: <a href="tel:+919997531367" style={{ color: 'white', textDecoration: 'none', fontWeight: '500' }}>+91 99975 31367</a>
+              </p>
+              <p style={{ marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'rgba(255,255,255,0.9)', wordBreak: 'break-all' }}>
+                ✉️ Email: <a href="mailto:criticonn@paruluniversity.ac.in" style={{ color: 'white', textDecoration: 'none', fontWeight: '500' }}>criticonn@paruluniversity.ac.in</a>
+              </p>
             </div>
           </div>
           <div className="footer-bottom">

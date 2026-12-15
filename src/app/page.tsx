@@ -269,8 +269,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Contact Section */}
+      <section id="contact" className="section container" style={{ margin: '4rem auto 2rem' }}>
+        <div className="section-header">
+          <h2>Contact Us</h2>
+          <p>Get in touch with the conference organizing committee for inquiries, registrations, and submissions.</p>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', maxWidth: '1000px', margin: '0 auto' }}>
+          <div className="card" style={{ padding: '2rem', display: 'flex', alignItems: 'flex-start', gap: '1.2rem', borderRadius: '16px' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(16,102,102,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>📞</div>
+            <div>
+              <h4 style={{ margin: '0 0 0.3rem', color: 'var(--primary-dark)', fontSize: '1.1rem' }}>Mobile</h4>
+              <p style={{ margin: 0, color: 'var(--text-muted)' }}>
+                <a href="tel:+919997531367" style={{ color: 'var(--primary-dark)', fontWeight: '600', textDecoration: 'none' }}>+91 99975 31367</a>
+              </p>
+            </div>
+          </div>
+
+          <div className="card" style={{ padding: '2rem', display: 'flex', alignItems: 'flex-start', gap: '1.2rem', borderRadius: '16px' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(16,102,102,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>✉️</div>
+            <div>
+              <h4 style={{ margin: '0 0 0.3rem', color: 'var(--primary-dark)', fontSize: '1.1rem' }}>Email</h4>
+              <p style={{ margin: 0, color: 'var(--text-muted)', wordBreak: 'break-all' }}>
+                <a href="mailto:criticonn@paruluniversity.ac.in" style={{ color: 'var(--primary-dark)', fontWeight: '600', textDecoration: 'none' }}>criticonn@paruluniversity.ac.in</a>
+              </p>
+            </div>
+          </div>
+
+          <div className="card" style={{ padding: '2rem', display: 'flex', alignItems: 'flex-start', gap: '1.2rem', borderRadius: '16px' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(16,102,102,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>📍</div>
+            <div>
+              <h4 style={{ margin: '0 0 0.3rem', color: 'var(--primary-dark)', fontSize: '1.1rem' }}>Venue</h4>
+              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.95rem' }}>
+                Medical Auditorium, Parul University, Vadodara, Gujarat
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer id="contact" className="footer">
+      <footer className="footer">
         <div className="container">
           <div className="footer-content">
             <div style={{ flex: 1, minWidth: '300px' }}>
@@ -287,17 +327,22 @@ export default function Home() {
             <div style={{ flex: 1, minWidth: '200px' }}>
               <h4 style={{ color: 'white' }}>Quick Links</h4>
               <ul style={{ listStyle: 'none', lineHeight: '2' }}>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Themes</a></li>
-                <li><a href="#">Speakers</a></li>
-                <li><a href="#">Registration</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#themes">Themes</a></li>
+                <li><a href="#speakers">Speakers</a></li>
+                <li><a href="#registration">Registration</a></li>
               </ul>
             </div>
 
             <div style={{ flex: 1, minWidth: '200px' }}>
               <h4 style={{ color: 'white' }}>Contact Us</h4>
               <p>Medical Auditorium,<br />Parul University, Vadodara, Gujarat</p>
-              <p style={{ marginTop: '1rem' }}>Email: contact@punova2027.com</p>
+              <p style={{ marginTop: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'rgba(255,255,255,0.9)' }}>
+                📞 Mobile: <a href="tel:+919997531367" style={{ color: 'white', textDecoration: 'none', fontWeight: '500' }}>+91 99975 31367</a>
+              </p>
+              <p style={{ marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'rgba(255,255,255,0.9)', wordBreak: 'break-all' }}>
+                ✉️ Email: <a href="mailto:criticonn@paruluniversity.ac.in" style={{ color: 'white', textDecoration: 'none', fontWeight: '500' }}>criticonn@paruluniversity.ac.in</a>
+              </p>
             </div>
           </div>
           <div className="footer-bottom">
