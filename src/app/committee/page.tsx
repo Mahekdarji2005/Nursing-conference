@@ -1,218 +1,463 @@
+import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import PageFrame from '@/components/PageFrame';
 
 export default function CommitteePage() {
+  const patrons = [
+    {
+      name: 'Dr. Parul Patel',
+      role: 'Vice President (Student Affairs & General Administration) & Chair Admissions Committee',
+      inst: 'Parul University',
+      image: '/images/committee/parul-patel.jpg',
+      tag: 'PATRON',
+      objectPosition: 'center 20%',
+    },
+    {
+      name: 'Dr. Geetika Madan Patel',
+      role: 'Vice President (Quality, Research & Health Sciences) & Medical Director',
+      inst: 'Parul University',
+      image: '/images/committee/geetika-patel.jpg',
+      tag: 'PATRON',
+      objectPosition: 'center 20%',
+    },
+    {
+      name: 'Dr. Komal Patel',
+      role: 'Vice President (Medical & Paramedical Health Sciences) & Medical Director',
+      inst: 'Parul University',
+      image: '/images/committee/komal-patel.jpg',
+      tag: 'PATRON',
+      objectPosition: 'center 16%',
+    },
+  ];
+
+  const administrativeLeaders = [
+    {
+      name: 'Prof. (Dr.) K. N. Madhusoodanan',
+      role: 'Provost',
+      inst: 'Parul University',
+      image: '/images/committee/kn-madhusoodanan.png',
+      tag: 'CO-PATRON',
+      scale: 1.35,
+      translateY: '4%',
+      objectPosition: 'center 20%',
+    },
+    {
+      name: 'Dr. Kunjal Sinha',
+      role: 'Pro Vice-Chancellor',
+      inst: 'Parul University',
+      image: '/images/committee/kunjal-sinha.jpg',
+      tag: 'CO-PATRON',
+      scale: 1.35,
+      translateY: '4%',
+      objectPosition: 'center 20%',
+    },
+    {
+      name: 'Prof. Manish Pandya',
+      role: 'Registrar',
+      inst: 'Parul University',
+      image: '/images/committee/manish-pandya.jpg',
+      tag: 'CO-PATRON',
+      scale: 1.1,
+      translateY: '4%',
+      objectPosition: 'center 20%',
+    },
+    {
+      name: 'Mr. Dhruvil Shah',
+      role: 'Chief Executive Officer (CEO)',
+      inst: 'Parul University',
+      image: '/images/committee/dhruvil-shah.jpg',
+      tag: 'LEADERSHIP',
+      scale: 1.4,
+      translateY: '8%',
+      objectPosition: 'center 20%',
+    },
+  ];
+
+  interface OrganizingLeader {
+    name: string;
+    title: string;
+    role: string;
+    inst: string;
+    contact: string;
+    phone: string | null;
+    tag: string;
+    image: string;
+    objectPosition?: string;
+    scale?: number;
+    transformOrigin?: string;
+  }
+
+  const organizingLeaders: OrganizingLeader[] = [
+    {
+      name: 'Dr. Seeta Devi Penta',
+      title: 'Conference Chairperson & Convenor',
+      role: 'Dean, Faculty of Nursing & Principal, Parul Institute of Nursing',
+      inst: 'Parul University, Vadodara, Gujarat',
+      contact: 'dean.pin@paruluniversity.ac.in',
+      phone: '+91 96655 39533',
+      tag: 'CHAIRPERSON',
+      image: '/images/committee/seeta-devi.jpg',
+      objectPosition: 'center 18%',
+    },
+    {
+      name: 'Dr. Devraj Singh Chouhan',
+      title: 'Conference Co-Convenor',
+      role: 'Principal, Parul Institute of Nursing and Research, Faculty of Nursing',
+      inst: 'Parul University, Vadodara, Gujarat',
+      contact: 'criticonn@paruluniversity.ac.in',
+      phone: null,
+      tag: 'CO-CONVENOR',
+      image: '/images/committee/devraj-chouhan.jpg',
+      objectPosition: 'center 20%',
+    },
+    {
+      name: 'Dr. Swapnil Rahane',
+      title: 'Organizing Secretary',
+      role: 'Associate Professor, Parul Institute of Nursing, Faculty of Nursing',
+      inst: 'Parul University, Vadodara, Gujarat',
+      contact: 'swapnil.rahane19680@paruluniversity.ac.in',
+      phone: '+91 95112 39601',
+      tag: 'ORGANIZING SECRETARY',
+      image: '/images/committee/swapnil-rahane.jpg',
+      objectPosition: 'center 8%',
+    },
+  ];
+
   return (
-    <main style={{ minHeight: '100vh', background: 'var(--bg-color)' }}>
-      {/* Header */}
-      <header className="header">
-        <a href="/" className="logo-area" style={{ textDecoration: 'none' }}>
-          <div style={{ width: '40px', height: '40px', background: 'var(--primary-dark)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 'bold' }}>PU</div>
-          <div className="logo-text">
-            <span>PU - स्वास्थ्य</span><br />
-            <span>NOVA 2027</span>
-          </div>
-        </a>
-
-        <nav className="nav-links">
-          <a href="/#about">About</a>
-          <a href="/committee" style={{ color: 'var(--primary-light)', fontWeight: '700' }}>Conference Committee</a>
-          <a href="/#themes">Themes</a>
-          <a href="/#speakers">Speakers</a>
-          <a href="/#call-for-papers">Call for Papers</a>
-          <a href="/#registration">Registration</a>
-          <a href="/#venue">Venue</a>
-          <a href="/#contact">Contact</a>
-        </nav>
-
-        <div className="header-actions">
-          <button className="btn-primary">Register Now &rarr;</button>
-        </div>
-      </header>
-
-      {/* Conference Committee Section */}
-      <section className="section container" style={{ background: '#f8fcfc', borderRadius: '32px', padding: '4rem 2rem', margin: '3rem auto', border: '1px solid rgba(16,102,102,0.1)' }}>
-        <div className="section-header">
-          <h2>Conference Committee</h2>
-          <p style={{ color: 'var(--text-muted)' }}>Meet the distinguished leadership and committee driving excellence and innovation.</p>
+    <PageFrame>
+      <div className="content-container" style={{ paddingBottom: '5rem', paddingTop: '1.5rem' }}>
+        <div className="section-headline-group">
+          <span className="section-eyebrow">Institutional Governance</span>
+          <h1 className="section-title">Conference Committee &amp; Leadership</h1>
+          <p className="section-subtitle">
+            Distinguished university leadership, visionary patrons, and academic convenors guiding PU’s Criticonn towards excellence in smart nursing innovation.
+          </p>
         </div>
 
-        {/* Chief Patron */}
-        <div style={{ marginBottom: '3.5rem' }}>
-          <h3 style={{ textAlign: 'center', fontSize: '1.8rem', color: 'var(--primary-dark)', marginBottom: '1.5rem' }}>
+        {/* Chief Patron Section */}
+        <section style={{ marginBottom: '4rem' }}>
+          <h2 style={{ textAlign: 'center', fontSize: '1.8rem', color: 'var(--teal-900)', marginBottom: '1.8rem' }}>
             Chief Patron
-          </h3>
+          </h2>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="card" style={{ textAlign: 'center', maxWidth: '340px', width: '100%', padding: '2.5rem 1.5rem', background: '#ffffff', borderRadius: '24px', boxShadow: '0 12px 32px rgba(15, 61, 62, 0.08)', border: '1px solid rgba(16, 102, 102, 0.1)' }}>
-              <div style={{ width: '130px', height: '130px', borderRadius: '50%', margin: '0 auto 1.2rem', overflow: 'hidden', border: '4px solid var(--primary)', boxShadow: '0 8px 20px rgba(16, 102, 102, 0.2)' }}>
-                <img src="https://pisw-conference.vercel.app/assets/devanshusir.png" alt="Dr. Devanshu Patel" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <div
+              className="theme-card"
+              style={{
+                textAlign: 'center',
+                maxWidth: '360px',
+                width: '100%',
+                padding: '2.8rem 2rem',
+                background: '#FFFFFF',
+                border: '2px solid var(--border-subtle)',
+              }}
+            >
+              <div
+                style={{
+                  width: '140px',
+                  height: '140px',
+                  borderRadius: '50%',
+                  margin: '0 auto 1.4rem',
+                  overflow: 'hidden',
+                  border: '5px solid var(--teal-700)',
+                  boxShadow: '0 12px 28px rgba(16, 102, 102, 0.22)',
+                }}
+              >
+                <Image
+                  src="/images/committee/devanshu-patel.png"
+                  alt="Dr. Devanshu Patel"
+                  width={140}
+                  height={140}
+                  className="person-profile-img pos-chief-patron"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 12%' }}
+                />
               </div>
-              <span style={{ background: 'var(--primary-dark)', color: 'white', fontSize: '0.72rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0.3rem 0.9rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
+              <span className="badge-tag dark" style={{ marginBottom: '0.8rem' }}>
                 CHIEF PATRON
               </span>
-              <h4 style={{ fontSize: '1.3rem', color: 'var(--primary-dark)', marginBottom: '0.3rem', fontFamily: 'Playfair Display, serif' }}>Dr. Devanshu Patel</h4>
-              <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', marginBottom: '0.6rem', fontWeight: '500' }}>President</p>
-              <p style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem', margin: '0' }}>
+              <h3 style={{ fontSize: '1.45rem', color: 'var(--teal-900)', marginBottom: '0.4rem' }}>
+                Dr. Devanshu Patel
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontWeight: '600', marginBottom: '0.6rem' }}>
+                President
+              </p>
+              <p style={{ fontSize: '0.88rem', color: 'var(--teal-600)', fontWeight: '700' }}>
                 🏛️ Parul University
               </p>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Patrons */}
-        <div style={{ marginBottom: '3.5rem' }}>
-          <h3 style={{ textAlign: 'center', fontSize: '1.8rem', color: 'var(--primary-dark)', marginBottom: '1.5rem' }}>
+        {/* Patrons Section */}
+        <section style={{ marginBottom: '4rem' }}>
+          <h2 style={{ textAlign: 'center', fontSize: '1.8rem', color: 'var(--teal-900)', marginBottom: '1.8rem' }}>
             Patrons
-          </h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', maxWidth: '1100px', margin: '0 auto' }}>
-            {/* Patron 1 */}
-            <div className="card" style={{ textAlign: 'center', padding: '2.2rem 1.5rem', background: '#ffffff', borderRadius: '24px', boxShadow: '0 12px 32px rgba(15, 61, 62, 0.08)', border: '1px solid rgba(16, 102, 102, 0.1)' }}>
-              <div style={{ width: '120px', height: '120px', borderRadius: '50%', margin: '0 auto 1.2rem', overflow: 'hidden', border: '4px solid var(--primary)', boxShadow: '0 8px 20px rgba(16, 102, 102, 0.2)' }}>
-                <img src="https://pisw-conference.vercel.app/assets/parulmam.jpg" alt="Dr. Parul Patel" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          </h2>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '2rem',
+              maxWidth: '1140px',
+              margin: '0 auto',
+            }}
+          >
+            {patrons.map((patron, idx) => (
+              <div
+                key={idx}
+                className="theme-card"
+                style={{
+                  textAlign: 'center',
+                  padding: '2.5rem 1.6rem',
+                  background: '#FFFFFF',
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
+                <div
+                  style={{
+                    width: '130px',
+                    height: '130px',
+                    borderRadius: '50%',
+                    margin: '0 auto 1.3rem',
+                    overflow: 'hidden',
+                    border: '4px solid var(--teal-600)',
+                    boxShadow: '0 10px 24px rgba(16, 102, 102, 0.18)',
+                  }}
+                >
+                  <Image
+                    src={patron.image}
+                    alt={patron.name}
+                    width={130}
+                    height={130}
+                    className="person-profile-img"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: patron.objectPosition || 'center 20%',
+                    }}
+                  />
+                </div>
+                <span className="badge-tag orange" style={{ marginBottom: '0.8rem', alignSelf: 'center' }}>
+                  {patron.tag}
+                </span>
+                <h3 style={{ fontSize: '1.3rem', color: 'var(--teal-900)', marginBottom: '0.4rem' }}>
+                  {patron.name}
+                </h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: '1.5', marginBottom: '1rem', flex: 1 }}>
+                  {patron.role}
+                </p>
+                <p style={{ fontSize: '0.85rem', color: 'var(--teal-600)', fontWeight: '700', marginTop: 'auto' }}>
+                  🏛️ {patron.inst}
+                </p>
               </div>
-              <span style={{ background: 'var(--primary-dark)', color: 'white', fontSize: '0.72rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0.3rem 0.9rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
-                PATRON
-              </span>
-              <h4 style={{ fontSize: '1.25rem', color: 'var(--primary-dark)', marginBottom: '0.4rem', fontFamily: 'Playfair Display, serif' }}>Dr. Parul Patel</h4>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '0.8rem', lineHeight: '1.4', minHeight: '48px' }}>
-                Vice President (Student Affairs & General Administration) and Chair Admissions Committee
-              </p>
-              <p style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600', margin: '0' }}>
-                🏛️ Parul University
-              </p>
-            </div>
-
-            {/* Patron 2 */}
-            <div className="card" style={{ textAlign: 'center', padding: '2.2rem 1.5rem', background: '#ffffff', borderRadius: '24px', boxShadow: '0 12px 32px rgba(15, 61, 62, 0.08)', border: '1px solid rgba(16, 102, 102, 0.1)' }}>
-              <div style={{ width: '120px', height: '120px', borderRadius: '50%', margin: '0 auto 1.2rem', overflow: 'hidden', border: '4px solid var(--primary)', boxShadow: '0 8px 20px rgba(16, 102, 102, 0.2)' }}>
-                <img src="https://pisw-conference.vercel.app/assets/geetikamam.jpg" alt="Dr. Geetika Patel" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <span style={{ background: 'var(--primary-dark)', color: 'white', fontSize: '0.72rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0.3rem 0.9rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
-                PATRON
-              </span>
-              <h4 style={{ fontSize: '1.25rem', color: 'var(--primary-dark)', marginBottom: '0.4rem', fontFamily: 'Playfair Display, serif' }}>Dr. Geetika Patel</h4>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '0.8rem', lineHeight: '1.4', minHeight: '48px' }}>
-                Vice President (Quality, Research & Health Sciences) and Medical Director
-              </p>
-              <p style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600', margin: '0' }}>
-                🏛️ Parul University
-              </p>
-            </div>
-
-            {/* Patron 3 */}
-            <div className="card" style={{ textAlign: 'center', padding: '2.2rem 1.5rem', background: '#ffffff', borderRadius: '24px', boxShadow: '0 12px 32px rgba(15, 61, 62, 0.08)', border: '1px solid rgba(16, 102, 102, 0.1)' }}>
-              <div style={{ width: '120px', height: '120px', borderRadius: '50%', margin: '0 auto 1.2rem', overflow: 'hidden', border: '4px solid var(--primary)', boxShadow: '0 8px 20px rgba(16, 102, 102, 0.2)' }}>
-                <img src="https://pisw-conference.vercel.app/assets/komalmam.jpg" alt="Dr. Komal Patel" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <span style={{ background: 'var(--primary-dark)', color: 'white', fontSize: '0.72rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0.3rem 0.9rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
-                PATRON
-              </span>
-              <h4 style={{ fontSize: '1.25rem', color: 'var(--primary-dark)', marginBottom: '0.4rem', fontFamily: 'Playfair Display, serif' }}>Dr. Komal Patel</h4>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '0.8rem', lineHeight: '1.4', minHeight: '48px' }}>
-                Vice President (Medical & Paramedical Health Sciences) & Medical Director
-              </p>
-              <p style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600', margin: '0' }}>
-                🏛️ Parul University
-              </p>
-            </div>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* Co-Patrons */}
-        <div>
-          <h3 style={{ textAlign: 'center', fontSize: '1.8rem', color: 'var(--primary-dark)', marginBottom: '1.5rem' }}>
-            Co-Patrons
-          </h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem', maxWidth: '1100px', margin: '0 auto' }}>
-            {/* Co-Patron 1 */}
-            <div className="card" style={{ textAlign: 'center', padding: '2.2rem 1.5rem', background: '#ffffff', borderRadius: '24px', boxShadow: '0 12px 32px rgba(15, 61, 62, 0.08)', border: '1px solid rgba(16, 102, 102, 0.1)' }}>
-              <div style={{ width: '120px', height: '120px', borderRadius: '50%', margin: '0 auto 1.2rem', overflow: 'hidden', border: '4px solid var(--primary)', boxShadow: '0 8px 20px rgba(16, 102, 102, 0.2)' }}>
-                <img src="https://pisw-conference.vercel.app/assets/Prof.-Dr.-K.N.-Madhusoodanan.png" alt="Dr. K. N. Madhusoodanan" style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.35)', transformOrigin: 'center' }} />
+        {/* Administrative Leadership & Co-Patrons */}
+        <section style={{ marginBottom: '4rem' }}>
+          <h2 style={{ textAlign: 'center', fontSize: '1.8rem', color: 'var(--teal-900)', marginBottom: '1.8rem' }}>
+            Management &amp; Administrative Leadership
+          </h2>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gap: '1.8rem',
+              maxWidth: '1180px',
+              margin: '0 auto',
+            }}
+          >
+            {administrativeLeaders.map((admin, idx) => (
+              <div
+                key={idx}
+                className="theme-card"
+                style={{
+                  textAlign: 'center',
+                  padding: '2.2rem 1.4rem',
+                  background: '#FFFFFF',
+                  display: 'flex',
+                  flexDirection: 'column',
+                }}
+              >
+                <div
+                  style={{
+                    width: '120px',
+                    height: '120px',
+                    borderRadius: '50%',
+                    margin: '0 auto 1.2rem',
+                    overflow: 'hidden',
+                    border: '4px solid var(--teal-600)',
+                    boxShadow: '0 8px 20px rgba(16, 102, 102, 0.16)',
+                    background: 'var(--canvas-cream)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {admin.image ? (
+                    <Image
+                      src={admin.image}
+                      alt={admin.name}
+                      width={120}
+                      height={120}
+                      className="person-profile-img"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: admin.objectPosition || 'center 20%',
+                        transform: `scale(${admin.scale || 1.0}) translateY(${admin.translateY || '0%'})`,
+                        transformOrigin: 'center',
+                      }}
+                    />
+                  ) : (
+                    <span style={{ fontSize: '2.5rem' }}>🏛️</span>
+                  )}
+                </div>
+                <span className="badge-tag dark" style={{ marginBottom: '0.8rem', alignSelf: 'center' }}>
+                  {admin.tag}
+                </span>
+                <h3 style={{ fontSize: '1.2rem', color: 'var(--teal-900)', marginBottom: '0.4rem' }}>
+                  {admin.name}
+                </h3>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.8rem', flex: 1 }}>
+                  {admin.role}
+                </p>
+                <p style={{ fontSize: '0.82rem', color: 'var(--teal-600)', fontWeight: '700', marginTop: 'auto' }}>
+                  🏛️ {admin.inst}
+                </p>
               </div>
-              <span style={{ background: 'var(--primary-dark)', color: 'white', fontSize: '0.72rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0.3rem 0.9rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
-                CO-PATRON
-              </span>
-              <h4 style={{ fontSize: '1.25rem', color: 'var(--primary-dark)', marginBottom: '0.4rem', fontFamily: 'Playfair Display, serif' }}>Dr. K. N. Madhusoodanan</h4>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '0.8rem' }}>Provost</p>
-              <p style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600', margin: '0' }}>
-                🏛️ Parul University
-              </p>
-            </div>
-
-            {/* Co-Patron 2 */}
-            <div className="card" style={{ textAlign: 'center', padding: '2.2rem 1.5rem', background: '#ffffff', borderRadius: '24px', boxShadow: '0 12px 32px rgba(15, 61, 62, 0.08)', border: '1px solid rgba(16, 102, 102, 0.1)' }}>
-              <div style={{ width: '120px', height: '120px', borderRadius: '50%', margin: '0 auto 1.2rem', overflow: 'hidden', border: '4px solid var(--primary)', boxShadow: '0 8px 20px rgba(16, 102, 102, 0.2)' }}>
-                <img src="https://pisw-conference.vercel.app/assets/Dr.-Kunjal-Sinha.jpg" alt="Dr. Kunjal Sinha" style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.35)', transformOrigin: 'center' }} />
-              </div>
-              <span style={{ background: 'var(--primary-dark)', color: 'white', fontSize: '0.72rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0.3rem 0.9rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
-                CO-PATRON
-              </span>
-              <h4 style={{ fontSize: '1.25rem', color: 'var(--primary-dark)', marginBottom: '0.4rem', fontFamily: 'Playfair Display, serif' }}>Dr. Kunjal Sinha</h4>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '0.8rem' }}>Pro Vice-Chancellor</p>
-              <p style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600', margin: '0' }}>
-                🏛️ Parul University
-              </p>
-            </div>
-
-            {/* Co-Patron 3 */}
-            <div className="card" style={{ textAlign: 'center', padding: '2.2rem 1.5rem', background: '#ffffff', borderRadius: '24px', boxShadow: '0 12px 32px rgba(15, 61, 62, 0.08)', border: '1px solid rgba(16, 102, 102, 0.1)' }}>
-              <div style={{ width: '120px', height: '120px', borderRadius: '50%', margin: '0 auto 1.2rem', overflow: 'hidden', border: '4px solid var(--primary)', boxShadow: '0 8px 20px rgba(16, 102, 102, 0.2)' }}>
-                <img src="https://pisw-conference.vercel.app/assets/Prof.%20Manish%20Pandya.jpg" alt="Prof. Manish Pandya" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <span style={{ background: 'var(--primary-dark)', color: 'white', fontSize: '0.72rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.5px', padding: '0.3rem 0.9rem', borderRadius: '20px', display: 'inline-block', marginBottom: '0.8rem' }}>
-                CO-PATRON
-              </span>
-              <h4 style={{ fontSize: '1.25rem', color: 'var(--primary-dark)', marginBottom: '0.4rem', fontFamily: 'Playfair Display, serif' }}>Prof. Manish Pandya</h4>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '0.8rem' }}>Registrar</p>
-              <p style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600', margin: '0' }}>
-                🏛️ Parul University
-              </p>
-            </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer id="contact" className="footer">
-        <div className="container">
-          <div className="footer-content">
-            <div style={{ flex: 1, minWidth: '300px' }}>
-              <h3 style={{ color: 'white', fontFamily: 'Inter', marginBottom: '1rem' }}>PU - स्वास्थ्य NOVA 2027</h3>
-              <p>International Conference on Smart Nursing and Healthcare Innovation.</p>
-              <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem' }}>
-                <span style={{ fontSize: '1.5rem', cursor: 'pointer' }}>in</span>
-                <span style={{ fontSize: '1.5rem', cursor: 'pointer' }}>ig</span>
-                <span style={{ fontSize: '1.5rem', cursor: 'pointer' }}>yt</span>
-                <span style={{ fontSize: '1.5rem', cursor: 'pointer' }}>x</span>
+        {/* Conference Leadership & Organizing Convenors */}
+        <section
+          style={{
+            background: 'transparent',
+            marginBottom: '3.5rem',
+          }}
+        >
+          <div className="section-headline-group" style={{ marginBottom: '2.5rem' }}>
+            <span className="section-eyebrow">Academic &amp; Operational Core</span>
+            <h2 className="section-title">Conference Leadership &amp; Convenors</h2>
+            <p className="section-subtitle">
+              Official faculty leadership coordinating scientific abstracts, peer reviews, workshops, and registrations.
+            </p>
+          </div>
+
+          <div className="committee-leadership-grid">
+            {organizingLeaders.map((org, idx) => (
+              <div
+                key={idx}
+                className={`theme-card ${idx === 2 ? 'committee-card-centered' : ''}`}
+                style={{
+                  background: '#FFFFFF',
+                  padding: '2.2rem 2rem 1.8rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  textAlign: 'center',
+                  borderLeft: org.tag === 'CHAIRPERSON' ? '5px solid var(--orange-500)' : '5px solid var(--teal-900)',
+                }}
+              >
+                <div
+                  style={{
+                    width: '120px',
+                    height: '120px',
+                    borderRadius: '50%',
+                    margin: '0 auto 1.25rem',
+                    overflow: 'hidden',
+                    border: org.tag === 'CHAIRPERSON' ? '4px solid var(--orange-500)' : '4px solid var(--teal-700)',
+                    boxShadow: '0 8px 22px rgba(16, 102, 102, 0.18)',
+                    background: 'var(--canvas-cream)',
+                    flexShrink: 0,
+                    position: 'relative',
+                  }}
+                >
+                  <Image
+                    src={org.image}
+                    alt={org.name}
+                    width={120}
+                    height={120}
+                    className="person-profile-img"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: org.objectPosition || 'center 20%',
+                      transform: org.scale ? `scale(${org.scale})` : undefined,
+                      transformOrigin: org.transformOrigin || 'center',
+                    }}
+                  />
+                </div>
+
+                <span
+                  className="badge-tag"
+                  style={{
+                    alignSelf: 'center',
+                    fontSize: '0.7rem',
+                    fontWeight: '800',
+                    background: org.tag === 'CHAIRPERSON' ? 'var(--orange-500)' : 'var(--teal-900)',
+                    color: '#FFFFFF',
+                    padding: '0.28rem 0.8rem',
+                    borderRadius: '9999px',
+                    marginBottom: '0.8rem',
+                  }}
+                >
+                  {org.tag}
+                </span>
+
+                <h3 style={{ fontSize: '1.3rem', color: 'var(--teal-900)', marginBottom: '0.35rem', fontWeight: 700 }}>
+                  {org.name}
+                </h3>
+                <p style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--teal-700)', lineHeight: '1.35', marginBottom: '0.75rem' }}>
+                  {org.title}
+                </p>
+
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: '1.5', marginBottom: '1.25rem', flex: 1 }}>
+                  {org.role} &bull; {org.inst}
+                </p>
+
+                <div
+                  style={{
+                    marginTop: 'auto',
+                    paddingTop: '0.9rem',
+                    borderTop: '1px solid var(--border-subtle)',
+                    fontSize: '0.82rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.35rem',
+                    minHeight: '48px',
+                    justifyContent: 'flex-end',
+                  }}
+                >
+                  {org.phone ? (
+                    <span style={{ color: 'var(--text-body)' }}>
+                      📞 <strong>Phone:</strong> {org.phone}
+                    </span>
+                  ) : (
+                    <span style={{ color: 'var(--text-body)', visibility: 'hidden' }}>
+                      📞 <strong>Phone:</strong> N/A
+                    </span>
+                  )}
+                  <span style={{ color: 'var(--text-body)' }}>
+                    ✉️ <strong>Email:</strong> <a href={`mailto:${org.contact}`} style={{ color: 'var(--orange-500)', textDecoration: 'none', fontWeight: 600 }}>{org.contact}</a>
+                  </span>
+                </div>
               </div>
-            </div>
-
-            <div style={{ flex: 1, minWidth: '200px' }}>
-              <h4 style={{ color: 'white' }}>Quick Links</h4>
-              <ul style={{ listStyle: 'none', lineHeight: '2' }}>
-                <li><a href="/#about">About</a></li>
-                <li><a href="/committee">Conference Committee</a></li>
-                <li><a href="/#themes">Themes</a></li>
-                <li><a href="/#speakers">Speakers</a></li>
-                <li><a href="/#registration">Registration</a></li>
-              </ul>
-            </div>
-
-            <div style={{ flex: 1, minWidth: '200px' }}>
-              <h4 style={{ color: 'white' }}>Contact Us</h4>
-              <p>Medical Auditorium,<br />Parul University, Vadodara, Gujarat</p>
-              <p style={{ marginTop: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'rgba(255,255,255,0.9)' }}>
-                📞 Mobile: <a href="tel:+919997531367" style={{ color: 'white', textDecoration: 'none', fontWeight: '500' }}>+91 99975 31367</a>
-              </p>
-              <p style={{ marginTop: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'rgba(255,255,255,0.9)', wordBreak: 'break-all' }}>
-                ✉️ Email: <a href="mailto:criticonn@paruluniversity.ac.in" style={{ color: 'white', textDecoration: 'none', fontWeight: '500' }}>criticonn@paruluniversity.ac.in</a>
-              </p>
-            </div>
+            ))}
           </div>
-          <div className="footer-bottom">
-            <p>&copy; 2027 Parul University. All Rights Reserved. Together for Better Healthcare.</p>
+
+          <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
+            <Link href="/contact" className="btn-pill-primary">
+              Contact Conference Secretariat &rarr;
+            </Link>
           </div>
-        </div>
-      </footer>
-    </main>
+        </section>
+      </div>
+    </PageFrame>
   );
 }
