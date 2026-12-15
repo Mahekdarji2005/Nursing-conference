@@ -179,6 +179,38 @@ export default function VideoHero({ initialVideoSrc }: VideoHeroProps) {
       {/* Bottom Info Strip */}
       <div className="hero-bottom-strip-wrapper">
         <BottomInfoStrip />
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '2rem',
+            marginTop: '1rem',
+            padding: '0.5rem 1rem',
+            background: 'transparent',
+            maxWidth: '1080px',
+            width: '100%',
+          }}
+          aria-label="Conference Sponsors"
+        >
+          <span
+            style={{
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
+              color: '#FFFFFF',
+              marginRight: '0.5rem',
+            }}
+          >
+            Sponsored &amp; Supported By
+          </span>
+          <Image src="/images/sponsors/gujcost.jpg" alt="GUJCOST" width={96} height={96} style={{ objectFit: 'contain', height: '72px', width: 'auto' }} />
+          <Image src="/images/sponsors/anrf.jpg" alt="Anusandhan National Research Foundation" width={200} height={72} style={{ objectFit: 'contain', height: '68px', width: 'auto' }} />
+          <Image src="/images/sponsors/scitepress.jpg" alt="SCITEPRESS" width={200} height={72} style={{ objectFit: 'contain', height: '68px', width: 'auto' }} />
+          <Image src="/images/sponsors/delta-healthcare.jpg" alt="Delta Healthcare" width={200} height={72} style={{ objectFit: 'contain', height: '64px', width: 'auto' }} />
+        </div>
       </div>
     </section>
   );
