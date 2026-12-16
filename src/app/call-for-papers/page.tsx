@@ -67,6 +67,18 @@ export default function CallForPapersPage() {
               maxWidth: '240px',
             }}
           >
+            <span
+              style={{
+                fontSize: '0.7rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                color: 'var(--teal-700)',
+                marginBottom: '0.4rem',
+              }}
+            >
+              SPONSORED BY
+            </span>
             <Image
               src="/images/sponsors/scitepress.jpg"
               alt="SciTePress (Science and Technology Publications, Lda)"
