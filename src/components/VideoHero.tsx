@@ -182,33 +182,59 @@ export default function VideoHero({ initialVideoSrc }: VideoHeroProps) {
         <div
           style={{
             display: 'flex',
+            flexDirection: 'row',
             flexWrap: 'wrap',
             alignItems: 'center',
-            justifyContent: 'center',
+            justifyContent: 'space-around',
             gap: '2rem',
-            marginTop: '1rem',
-            padding: '0.5rem 1rem',
-            background: 'transparent',
+            marginTop: '1.25rem',
+            padding: '1rem 1.75rem',
+            background: 'rgba(255, 255, 255, 0.92)',
+            borderRadius: '16px',
+            boxShadow: '0 8px 24px rgba(10, 37, 38, 0.14)',
             maxWidth: '1080px',
             width: '100%',
           }}
           aria-label="Conference Sponsors"
         >
-          <span
-            style={{
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              color: '#FFFFFF',
-              marginRight: '0.5rem',
-            }}
-          >
-            Sponsored &amp; Supported By
-          </span>
-          <Image src="/images/sponsors/gujcost.jpg" alt="GUJCOST" width={96} height={96} style={{ objectFit: 'contain', height: '72px', width: 'auto' }} />
-          <Image src="/images/sponsors/anrf.jpg" alt="Anusandhan National Research Foundation" width={200} height={72} style={{ objectFit: 'contain', height: '68px', width: 'auto' }} />
-          <Image src="/images/sponsors/delta-healthcare.jpg" alt="Delta Healthcare" width={200} height={72} style={{ objectFit: 'contain', height: '64px', width: 'auto' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.65rem' }}>
+            <span
+              style={{
+                fontSize: '0.8rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                color: '#1b365d',
+              }}
+            >
+              SPONSORED BY
+            </span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.75rem' }}>
+              <Image src="/images/sponsors/anrf.jpg" alt="Anusandhan National Research Foundation" width={200} height={68} style={{ objectFit: 'contain', height: '64px', width: 'auto' }} />
+              <div style={{ width: '1px', height: '48px', background: '#cbd5e1' }} aria-hidden="true" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <Image src="/images/sponsors/gujcost.jpg" alt="GUJCOST" width={72} height={72} style={{ objectFit: 'contain', height: '64px', width: 'auto' }} />
+                <span style={{ fontSize: '1.25rem', fontWeight: 700, color: '#111827', letterSpacing: '0.02em' }}>GUJCOST</span>
+              </div>
+              <div style={{ width: '1px', height: '48px', background: '#cbd5e1' }} aria-hidden="true" />
+              <Image src="/images/sponsors/unicef.png" alt="UNICEF" width={160} height={64} style={{ objectFit: 'contain', height: '60px', width: 'auto' }} />
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.65rem' }}>
+            <span
+              style={{
+                fontSize: '0.8rem',
+                fontWeight: 800,
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                color: '#1b365d',
+              }}
+            >
+              PLATINUM SUPPORTER
+            </span>
+            <Image src="/images/sponsors/delta-healthcare.jpg" alt="Delta Healthcare" width={220} height={72} style={{ objectFit: 'contain', height: '64px', width: 'auto' }} />
+          </div>
         </div>
       </div>
     </section>
