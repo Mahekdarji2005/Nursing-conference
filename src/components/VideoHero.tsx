@@ -208,7 +208,6 @@ export default function VideoHero({ initialVideoSrc }: VideoHeroProps) {
           </span>
           <Image src="/images/sponsors/gujcost.jpg" alt="GUJCOST" width={96} height={96} style={{ objectFit: 'contain', height: '72px', width: 'auto' }} />
           <Image src="/images/sponsors/anrf.jpg" alt="Anusandhan National Research Foundation" width={200} height={72} style={{ objectFit: 'contain', height: '68px', width: 'auto' }} />
-          <Image src="/images/sponsors/scitepress.jpg" alt="SCITEPRESS" width={200} height={72} style={{ objectFit: 'contain', height: '68px', width: 'auto' }} />
           <Image src="/images/sponsors/delta-healthcare.jpg" alt="Delta Healthcare" width={200} height={72} style={{ objectFit: 'contain', height: '64px', width: 'auto' }} />
         </div>
       </div>
