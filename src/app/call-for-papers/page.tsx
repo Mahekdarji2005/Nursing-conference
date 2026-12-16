@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import PageFrame from '@/components/PageFrame';
 
@@ -36,12 +37,47 @@ export default function CallForPapersPage() {
   return (
     <PageFrame>
       <div className="content-container" style={{ paddingBottom: '5rem', paddingTop: '1.5rem' }}>
-        <div className="section-headline-group">
-          <span className="section-eyebrow">Academic Submissions</span>
-          <h1 className="section-title">Call for Papers &amp; Abstracts</h1>
-          <p className="section-subtitle">
-            Original research, clinical implementation studies, systematic reviews, and technology innovations invited for Oral Paper and Scientific Poster presentations.
-          </p>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            gap: '1.5rem',
+          }}
+        >
+          <div className="section-headline-group" style={{ flex: '1 1 420px', marginBottom: 0 }}>
+            <span className="section-eyebrow">Academic Submissions</span>
+            <h1 className="section-title">Call for Papers &amp; Abstracts</h1>
+            <p className="section-subtitle">
+              Original research, clinical implementation studies, systematic reviews, and technology innovations invited for Oral Paper and Scientific Poster presentations.
+            </p>
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+              background: '#FFFFFF',
+              padding: '0.85rem 1.2rem',
+              borderRadius: '16px',
+              border: '1px solid var(--border-subtle)',
+              boxShadow: 'var(--shadow-sm)',
+              maxWidth: '240px',
+            }}
+          >
+            <Image
+              src="/images/sponsors/scitepress.jpg"
+              alt="SciTePress (Science and Technology Publications, Lda)"
+              width={180}
+              height={60}
+              style={{ objectFit: 'contain', height: '52px', width: 'auto', marginBottom: '0.45rem' }}
+            />
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--teal-900)', lineHeight: 1.35 }}>
+              SciTePress (Science and Technology Publications, Lda)
+            </span>
+          </div>
         </div>
 
         {/* Live Submission Status Notice Box */}
