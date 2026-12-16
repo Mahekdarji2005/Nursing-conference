@@ -281,7 +281,7 @@ export default function SpeakersPage() {
     },
     {
       name: 'Dr. Jaimin',
-      category: 'Resource Person',
+      category: 'Session Chairperson',
       designation: 'Faculty & Clinical Expert',
       chair: 'Healthcare & Research',
       affiliation: 'Parul University, Vadodara, Gujarat, India',
@@ -293,7 +293,7 @@ export default function SpeakersPage() {
     },
     {
       name: 'Dr. Seeta Devi Penta',
-      category: 'Session Chairperson',
+      category: 'Resource Person',
       designation: 'Dean, Faculty of Nursing',
       chair: 'Session 05 Chairperson',
       affiliation: 'Parul University, Vadodara, Gujarat, India',
